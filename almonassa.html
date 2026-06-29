@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة | وكالة صناعة الميديا والإبداع الرقمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --bg-dark: #05080c;
+            --bg-card: #0c121d;
+            --primary-gold: #d4af37;
+            --primary-hover: #b89327;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* الهيدر الاحترافي */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(5, 8, 12, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-gold);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            animation: pulse 2s infinite;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-gold), #aa8413);
+            color: #000 !important;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+        }
+        .nav-btn::after { display: none; }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+        }
+
+        /* سكشن البطل الفخم (Hero) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px 20px;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, rgba(5, 8, 12, 1) 65%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 62px;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffffff 40%, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin-bottom: 45px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold), #aa8413);
+            color: #000;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        /* سكشن أرقام الإنجازات Counter */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            padding: 60px 20px;
+            background-color: var(--bg-card);
+            border-top: 1px solid rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--primary-gold);
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* سكشن الخدمات الاحترافي */
+        .services {
+            padding: 120px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #fff;
+            background: linear-gradient(135deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 70px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .service-box {
+            background-color: var(--bg-card);
+            padding: 50px 35px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.02);
+            text-align: right;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.25);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            color: var(--primary-gold);
+            margin-bottom: 30px;
+            background: rgba(212, 175, 55, 0.04);
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .service-box:hover .service-icon {
+            background: var(--primary-gold);
+            color: #000;
+            transform: rotateY(180deg);
+        }
+
+        .service-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .service-box p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* سكشن التواصل والفورم الفخم */
+        .contact-section {
+            padding: 120px 8%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 90px;
+            align-items: center;
+            background: radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+
+        .contact-info h2 {
+            font-size: 46px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 45px;
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .info-item i {
+            font-size: 24px;
+            color: var(--primary-gold);
+            background: rgba(212, 175, 55, 0.04);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .info-item div h4 {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .info-item div p {
+            font-size: 19px;
+            color: #fff;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .form-container {
+            background-color: var(--bg-card);
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.45);
+        }
+
+        .form-container h3 {
+            font-size: 26px;
+            margin-bottom: 35px;
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 16px 22px;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .input-group textarea {
+            resize: none;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-gold), #aa8413);
+            color: #000;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: #030508;
+            padding: 45px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* التجاوب التام مع الموبايل شاشات اللمس */
+        @media (max-width: 1024px) {
+            header { padding: 20px 4%; }
+            .contact-section { grid-template-columns: 1fr; gap: 60px; }
+            .hero h1 { font-size: 46px; }
+            .hero p { font-size: 19px; }
+        }
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .stats { gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="animate__animated animate__fadeInDown">
+        <div class="logo">
+            <i class="fa-solid fa-clapperboard"></i> تـيـم الـمـنـصـة
+        </div>
+        <nav>
+            <a href="#hero">الرئيسية</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#contact" class="nav-btn">اطلب مشروعك الآن</a>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <h1 class="animate__animated animate__fadeInUp">نُصوّر الأفكار.. فنصنع الفارق البصري</h1>
+        <p class="animate__animated animate__fadeInUp animate__delay-1s">نحن وكالة إبداعية متكاملة متخصصة في المونتاج السينمائي، التصميم الجغرافي المبتكر، وصناعة المحتوى بالذكاء الاصطناعي الفائق. نقود مشروعك من الفكرة إلى الشاشة الاحترافية.</p>
+        <div class="hero-btns animate__animated animate__fadeInUp animate__delay-2s">
+            <a href="#contact" class="btn-primary">ابدأ مشروعك معنا</a>
+            <a href="#services" class="btn-secondary">اكتشف حلولنا</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item">
+            <h3>+50</h3>
+            <p>مشروع ميديا ناجح</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>التزام وموثوقية بالهوية</p>
+        </div>
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p>تنفيذ وتواصل ذكي</p>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">حلول بصريّة متكاملة لنمو أعمالك</h2>
+        <p class="section-subtitle">نوفر لك أحدث الخدمات الرقمية المبتكرة بأيدي خبراء في صناعة الميديا والتصميم الجرافيكي المتقدم.</p>
+        
+        <div class="services-container">
+            <div class="service-box">
+                <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                <h3>المونتاج والتحرير السينمائي</h3>
+                <p>تعديل وإخراج الفيديوهات لليوتيوب، الإعلانات، والمنصات الرقمية بأعلى دقة بصرية ومؤثرات صوتية احترافية تضمن بقاء المشاهد لأطول فترة.</p>
+            </div>
+            <div class="service-box">
+                <div class="service-icon"><i class="fa-solid fa-bezier-curve"></i></div>
+                <h3>الهوية البصرية والجرافيك ديزاين</h3>
+                <p>تصميم شعارات براندات، هويات بصرية متكاملة للشركات، وتصميم الصور المصغرة الفائقة (Thumbnails) التي ترفع من نسب النقر والمشاهدة.</p>
+            </div>
+            <div class="service-box">
+                <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>الإنتاج الذكي بالـ AI</h3>
+                <p>دمج أدوات الذكاء الاصطناعي التوليدي لإنتاج ميديا مذهلة، سكريبتات متطورة، وتحليل البيانات البصرية لتقديم محتوى مستقبلي فائق السرعة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-info">
+            <h2>هل أنت مستعد لبدء قصة نجاح بصري؟</h2>
+            <p>شاركنا تفاصيل فكرتك أو مشروعك الآن، وسيقوم الاستشاري في تيم المنصة بدراسة طلبك والتواصل معك عبر الواتساب في أقل من 12 ساعة لتنسيق خطة العمل والتسعير المناسب.</p>
+            
+            <div class="info-details">
+                <div class="info-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div>
+                        <h4>تواصل مباشر وسريع</h4>
+                        <p>201280501707+</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>راسلنا رسمياً</h4>
+                        <p>contact@almonassa.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h3>نموذج حجز مشروع جديد</h3>
+            <form action="https://formspree.io/f/mjgqoqpe" method="POST">
+                <div class="input-group">
+                    <input type="text" name="client_name" required placeholder="اسمك الكريم / اسم الشركة">
+                </div>
+                <div class="input-group">
+                    <input type="tel" name="client_phone" required placeholder="رقم الواتساب (مثال: 201280501707+)">
+                </div>
+                <div class="input-group">
+                    <select name="required_service" required>
+                        <option value="" disabled selected>اختر الخدمة المطلوبة</option>
+                        <option value="video-editing">المونتاج والتحرير السينمائي</option>
+                        <option value="graphic-design">الجرافيك ديزاين والـ Thumbnails</option>
+                        <option value="ai-production">إنتاج وميديا بالذكاء الاصطناعي</option>
+                        <option value="full-campaign">حملة إنتاج بصرية متكاملة</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <textarea name="project_details" rows="4" required placeholder="اشرح لنا فكرة مشروعك، المدة المتوقعة، والهدف منه..."></textarea>
+                </div>
+                <div class="input-group">
+                    <input type="text" name="project_budget" placeholder="الميزانية التقريبية المرصودة (اختياري)">
+                </div>
+                <button type="submit" class="submit-btn">إرسال الطلب ومناقشة المشروع</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 تيم الـمـنـصـة | Al-Monassa. جميع الحقوق محفوظة لوكالتنا الإبداعية.</p>
+    </footer>
+
+</body>
+</html> 
